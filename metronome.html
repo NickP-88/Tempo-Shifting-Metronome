@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="color-scheme" content="dark">
+		<link rel="icon" href="MetronomeRes/nickfavicon.png" type="image/png" sizes="48x48">
+		<link rel="icon" href="MetronomeRes/nickfavicon.svg" type="image/svg+xml">
+		<title>Tempo Shifting Metronome</title>
+		<link rel="stylesheet" href="metronome-style.css">
+	</head>
+	
+	<body>
+	  <main class="metronome-layout">
+	  
+	<!-- LEFT BOX - SOUNDS -->
+	    <aside class="side-box collapsed" id="leftPanel">
+	      <div class="panel-header" onpointerdown="togglePanel('leftPanel')">
+	        Sounds
+	      </div>
+	
+	      <div class="panel-content">
+	        <div class="sound-control">
+	          <div class="control-row">
+	            <span class="control-label">Pitch</span>
+	            <input class="pitch-slider" type="range" min="0.5" max="2.0" step="0.01" value="1.4" aria-label="Note 1 pitch">
+	          </div>
+	
+	          <div class="control-row">
+	            <span class="control-label">Volume</span>
+	            <input class="volume-slider" type="range" min="0" max="1" step="0.01" value="1" aria-label="Note 1 volume">
+	          </div>
+	
+	          <div class="control-row">
+	            <span class="control-label">Sound</span>
+	            <div class="sound-buttons">
+	              <button class="sound-previous" type="button" aria-label="Previous sound">◀</button>
+	              <button class="sound-next" type="button" aria-label="Next sound">▶</button>
+	            </div>
+	          </div>
+	
+	          <div class="sound-name-row">
+	            <span></span>
+	            <div class="sound-name">Tick</div>
+	          </div>
+	        </div>
+	
+	        <div class="sound-control">
+	          <div class="control-row">
+	            <span class="control-label">Pitch</span>
+	            <input class="pitch-slider" type="range" min="0.5" max="2.0" step="0.01" value="1.0" aria-label="Note 2 pitch">
+	          </div>
+	
+	          <div class="control-row">
+	            <span class="control-label">Volume</span>
+	            <input class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.8" aria-label="Note 2 volume">
+	          </div>
+	
+	          <div class="control-row">
+	            <span class="control-label">Sound</span>
+	            <div class="sound-buttons">
+	              <button class="sound-previous" type="button" aria-label="Previous sound">◀</button>
+	              <button class="sound-next" type="button" aria-label="Next sound">▶</button>
+	            </div>
+	          </div>
+	
+	          <div class="sound-name-row">
+	            <span></span>
+	            <div class="sound-name">Tick</div>
+	          </div>
+	        </div>
+	
+	        <div class="sound-control">
+	          <div class="control-row">
+	            <span class="control-label">Pitch</span>
+	            <input class="pitch-slider" type="range" min="0.5" max="2.0" step="0.01" value="0.8" aria-label="Note 3 pitch">
+	          </div>
+	
+	          <div class="control-row">
+	            <span class="control-label">Volume</span>
+	            <input class="volume-slider" type="range" min="0" max="1" step="0.01" value="0.6" aria-label="Note 3 volume">
+	          </div>
+	
+	          <div class="control-row">
+	            <span class="control-label">Sound</span>
+	            <div class="sound-buttons">
+	              <button class="sound-previous" type="button" aria-label="Previous sound">◀</button>
+	              <button class="sound-next" type="button" aria-label="Next sound">▶</button>
+	            </div>
+	          </div>
+	
+	          <div class="sound-name-row">
+	            <span></span>
+	            <div class="sound-name">Tick</div>
+	          </div>
+	        </div>
+	      </div>
+	    </aside>
+	
+	<!-- CENTRE BOX - MAIN CONTROLS -->
+	    <div class="center-column">
+	      <section class="metronome-box">
+	        <div class="main-controls">
+	          <button type="button" class="start-button">START</button>
+	
+	          <div class="beat-count"></div>
+	
+	          <div class="time-signature">
+	            <div class="signature-group">
+	              <button class="time-beats-down" type="button" aria-label="Decrease top time signature">◀</button>
+	              <span class="signature-value" id="topSignature">4</span>
+	              <button class="time-beats-up" type="button" aria-label="Increase top time signature">▶</button>
+	            </div>
+	
+	            <span class="signature-divider">/</span>
+	
+	            <div class="signature-group">
+	              <button class="time-div-down" type="button" aria-label="Decrease bottom time signature">◀</button>
+	              <span class="signature-value" id="bottomSignature">4</span>
+	              <button class="time-div-up" type="button" aria-label="Increase bottom time signature">▶</button>
+	            </div>
+	          </div>
+	
+	          <div class="note-type-row">
+	            <button type="button" class="note-type-button selected" aria-label="Quarter note">
+	              <img src="MetronomeRes/QNote.png" alt="Quarter note">
+	            </button>
+	            <button type="button" class="note-type-button" aria-label="Eighth note">
+	              <img src="MetronomeRes/ENote.png" alt="Eighth note">
+	            </button>
+	            <button type="button" class="note-type-button" aria-label="Sixteenth note">
+	              <img src="MetronomeRes/SNote.png" alt="Sixteenth note">
+	            </button>
+	            <button type="button" class="note-type-button" aria-label="Triplet note">
+	              <img src="MetronomeRes/TNote.png" alt="Triplet note">
+	            </button>
+	            <button type="button" class="note-type-button" aria-label="Swing note">
+	              <img src="MetronomeRes/SwNote.png" alt="Swing note">
+	            </button>
+	          </div>
+	
+	          <input class="main-tempo-slider" type="range" min="30" max="300" value="120" aria-label="Main tempo slider">
+	
+	          <div class="main-tempo-stepper">
+	            <button class="main-tempo-down" type="button" aria-label="Decrease main tempo">◀</button>
+	            <input class="main-tempo-value" type="text" value="120" aria-label="Main tempo value">
+	            <button class="main-tempo-up" type="button" aria-label="Increase main tempo">▶</button>
+	          </div>
+	
+	          <button type="button" class="tap-button">Tap</button>
+	        </div>
+	      </section>
+	      
+	<!-- LOWER BOX - INFO -->
+	      <section class="info-box collapsed" id="infoPanel">
+	        <div class="panel-header" onpointerdown="togglePanel('infoPanel')">
+	          Info
+	        </div>
+	
+	        <div class="panel-content">
+	          <h1>Using the Tempo Shift</h1>
+	          <p>
+	            When the <b>Tempo Shift</b> panel is expanded, tempo shift will be turned on automatically.
+	            The tempo will gradually shift from the <b>Start Tempo</b> to the <b>End Tempo</b>.
+	            The tempo will hold for the specified number of <b>Bars</b>, then <b>Increase</b> by the specified number of beats per minute.
+	          </p>
+	          <p>
+	            For example - by default we have <b>Start Tempo</b> 120; <b>End Tempo</b> 170; <b>Bars</b> 4; <b>Increase</b> 5.
+	            The metronome will play at 120 BPM for 4 bars, 125 BPM for 4 bars,
+	            130 BPM for 4 bars, and so on until it reaches the <b>End Tempo</b> of 170 BPM.
+	            Click the <b>Tempo Shift</b> title bar again to collapse the panel and turn off tempo shift.
+	          </p>
+	          <p>
+	            <b>Count In</b> lets you select how many beats you would like to play to 'count you in' before the tempo shift function starts.
+	            This is useful to allow you time to get ready after pressing the start button. If you do not want any count in it can be set to 0. 
+	            <b>Count In Each Change</b> will 'count in' the specified number of beats each time the tempo changes. 
+	          </p>
+	          <br>
+	          <h1>Sounds</h1>
+	          <p>
+	            The sounds can be adjusted by expanding the left box to access the control panel.
+	            The top sound will play on the first beat of each bar, and the middle sound will play on the other beats.
+	            The bottom sound will play on note divisions and to 'count in' if enabled.
+	          </p>
+	        </div>
+	      </section>
+	    </div>
+	
+	<!-- RIGHT BOX - TEMPO SHIFT -->
+			<aside class="side-box collapsed" id="rightPanel">
+			  <div class="panel-header" onpointerdown="togglePanel('rightPanel')">
+			    Tempo Shift
+			  </div>
+			
+			  <div class="panel-content">
+			    <div class="tempo-section">
+			      <h3 class="tempo-title">Start Tempo</h3>	
+			      <input class="tempo-slider ts-start-slider" type="range" min="30" max="300" value="120" aria-label="Start tempo slider">
+			      <div class="value-stepper">
+			        <button class="ts-start-down" type="button" aria-label="Decrease start tempo">◀</button>
+			        <input class="ts-start-value" type="text" value="120" aria-label="Start tempo value">
+			        <button class="ts-start-up" type="button" aria-label="Increase start tempo">▶</button>
+			      </div>
+			    </div>
+			
+			    <div class="tempo-section">
+			      <h3 class="tempo-title">End Tempo</h3>
+			      <input class="tempo-slider ts-end-slider" type="range" min="30" max="300" value="170" aria-label="End tempo slider">
+			      <div class="value-stepper">
+			        <button class="ts-end-down" type="button" aria-label="Decrease end tempo">◀</button>
+			        <input class="ts-end-value" type="text" value="170" aria-label="End tempo value">
+			        <button class="ts-end-up" type="button" aria-label="Increase end tempo">▶</button>
+			      </div>
+			    </div>
+			
+			    <div class="tempo-section no-divider">
+			      <h3 class="tempo-title">Bars</h3>
+			
+			      <div class="value-stepper ts-bars-stepper">
+			        <button class="ts-bars-down" type="button" aria-label="Decrease bars">◀</button>
+			        <div class="ts-bars-center">
+			          <span class="ts-current-bar">1</span>
+			          <span aria-hidden="true">/</span>
+			
+			          <input class="ts-bars-value" type="text" value="4" aria-label="Bars value">
+			        </div>
+			
+			        <button class="ts-bars-up" type="button" aria-label="Increase bars">▶</button>
+			      </div>
+			    </div>
+			
+			    <div class="tempo-section no-divider">
+			      <h3 class="tempo-title">Increase</h3>
+			
+			      <div class="value-stepper">
+			        <button class="ts-increase-down" type="button" aria-label="Decrease increase amount">◀</button>
+			
+			        <input class="ts-increase-value" type="text" value="5" aria-label="Increase value">
+			
+			        <button class="ts-increase-up" type="button" aria-label="Increase increase amount">▶</button>
+			      </div>
+			    </div>
+			
+			    <div class="tempo-section no-divider">
+			      <h3 class="tempo-title">Count In</h3>
+			      <div class="value-stepper">
+			        <button class="ts-countin-down" type="button" aria-label="Decrease count in">◀</button>
+			        <input class="ts-countin-value" type="text" value="4" aria-label="Count in value">
+			        <button class="ts-countin-up" type="button" aria-label="Increase count in">▶</button>
+			      </div>
+			    </div>
+			
+			    <div class="tempo-section count-in">
+			      <label class="count-each">
+			        <span>Count In Each Change</span>
+			        <input class="count-checkbox" type="checkbox">
+			      </label>
+			    </div>
+			  </div>
+			</aside>
+	  </main>
+	  <script src="metronome-script.js"></script>
+	</body>
+</html>
+  
