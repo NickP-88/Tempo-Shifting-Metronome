@@ -13,12 +13,13 @@ The main metronome box contains standard controls, along with the ability to set
 The **Sounds** panel on the left allows you to adjust the sound of the metronome. Expand the panel by clicking on the **Sounds** header bar to access the controls. The three sounds from top to bottom are:  
 - First beat of each measure
 - Each subsequent beat
-- Note divisions  
+- Note divisions
+
 You can change the **Volume** and **Pitch** of each sound with the slider bars, or change the base **Sound** with the left and right buttons.
 
 ## Using the Tempo Shift
 
-Expand the **Tempo Shift** section on the right by clicking on the header bar. When the **Tempo Shift** panel is expanded, tempo shift functionality will be turned on automatically. The tempo will gradually shift from the **Start Tempo** to the **End Tempo**. The tempo will hold for the specified number of Bars, then Increase by the specified number of beats per minute.
+Expand the **Tempo Shift** section on the right by clicking on the header bar. When the **Tempo Shift** panel is expanded, tempo shift functionality will be turned on automatically. The tempo will gradually shift from the **Start Tempo** to the **End Tempo**. The tempo will hold for the specified number of **Bars**, then **Increase** by the specified number of beats per minute.
 
 For example - by default we have **Start Tempo** 120; **End Tempo** 170; **Bars** 4; **Increase** 5. The metronome will play at 120 BPM for 4 bars, 125 BPM for 4 bars, 130 BPM for 4 bars, and so on until it reaches the **End Tempo** of 170 BPM. Click the **Tempo Shift** title bar again to collapse the panel and turn off tempo shifting.
 
