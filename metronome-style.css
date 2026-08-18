@@ -70,7 +70,7 @@ body {
 
 .metronome-box {
   height: auto;
-  padding: var(--gap) calc(var(--gap) * 0.6) var(--gap);
+  padding: calc(var(--gap) * 0.6) calc(var(--gap) * 0.6) var(--gap);
   display: flex;
   align-items: flex-start;
   justify-content: center;
@@ -250,8 +250,8 @@ input[type="range"] {
 }
 
 .beat-count {
-  height: calc(var(--font-var) * 5);
-  font-size: calc(var(--font-var) * 5);
+  height: calc(var(--font-var) * 6);
+  font-size: calc(var(--font-var) * 6);
   line-height: 1;
   color: var(--text-color);
   margin-bottom: calc(var(--gap) * 0.5);
@@ -284,7 +284,7 @@ input[type="range"] {
   cursor: pointer;
   font-size: calc(var(--font-var) * 0.8);
   line-height: 1;
-  padding: calc(var(--gap) * 0.1) calc(var(--gap) * 0.15) calc(var(--gap) * 0.15);
+	padding: calc(var(--gap) * 0.1) calc(var(--gap) * 0.15) calc(var(--gap) * 0.15);
 }
 
 .signature-group button:hover { background: var(--header-hover); }
@@ -296,20 +296,20 @@ input[type="range"] {
   align-items: center;
   justify-content: center;
   color: var(--text-color);
-  font-size: calc(var(--font-var) * 1.8);
+  font-size: calc(var(--font-var) * 2.3);
   line-height: 1;
 }
 
 .signature-divider {
   color: var(--muted-text);
-  font-size: calc(var(--font-var) * 1.6);
+  font-size: calc(var(--font-var) * 2);
 }
 
 .note-type-row {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: calc(var(--gap) * 0.2);
-  width: calc(var(--gap) * 8);
+  width: calc(var(--gap) * 6.5);
   margin-bottom: calc(var(--gap) * 1.5);
 }
 
@@ -485,6 +485,16 @@ input[type="range"].tempo-slider {
   align-items: center;
   width: 100%;
   min-width: 0;
+  gap: calc(var(--gap) * 0.2);
+}
+
+.ts-current-bar, .slash {
+	text-align: center;
+	font-size: var(--font-var);
+}
+
+.ts-current-bar {
+	margin-left: calc(var(--gap) * 0.3)
 }
 
 .ts-bars-stepper:not(.show-progress) .ts-bars-center > span {
@@ -511,7 +521,7 @@ input[type="range"].tempo-slider {
 }
 
 
-/* MOBILE LAYOUT */
+/* Mobile stuffs */
 
 @media (max-width: 900px) {
   .metronome-layout {
